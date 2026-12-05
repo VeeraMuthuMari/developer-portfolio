@@ -40,6 +40,7 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
 import SectionHeading from '../components/SectionHeading.vue'
@@ -50,6 +51,7 @@ const heroRef = ref(null)
 const introRef = ref(null)
 const projectsRef = ref(null)
 let context
+gsap.registerPlugin(ScrollTrigger)
 useReveal(introRef)
 useReveal(projectsRef)
 onMounted(() => {
@@ -63,6 +65,19 @@ onMounted(() => {
       .from('.hero-role', { y: 20, opacity: 0, duration: .55 }, '-=.45')
       .from('.hero-description, .hero-actions, .hero-stats', { y: 24, opacity: 0, duration: .65, stagger: .09 }, '-=.35')
       .from('[data-hero-visual]', { x: 45, opacity: 0, duration: 1 }, '-=.8')
+    gsap.fromTo('[data-hero-visual]',
+      { y: 0 },
+      {
+        y: -18,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: root.closest('.hero-section') || root,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1
+        }
+      }
+    )
   }, root)
 })
 onUnmounted(() => context?.revert())

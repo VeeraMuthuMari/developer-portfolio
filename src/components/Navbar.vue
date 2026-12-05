@@ -17,15 +17,31 @@
 </template>
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
+import gsap from 'gsap'
 import { profile } from '../data/profile'
 const open = ref(false)
 const savedTheme = localStorage.getItem('portfolio-theme')
-const theme = ref(savedTheme === 'light' ? 'light' : 'dark')
+const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
+const theme = ref(savedTheme || (systemPrefersLight ? 'light' : 'dark'))
 document.documentElement.dataset.theme = theme.value
+let themeTimer
+const systemThemeQuery = window.matchMedia('(prefers-color-scheme: light)')
+const followSystemTheme = (event) => {
+  if (localStorage.getItem('portfolio-theme')) return
+  theme.value = event.matches ? 'light' : 'dark'
+  document.documentElement.dataset.theme = theme.value
+}
 const toggleTheme = () => {
   theme.value = theme.value === 'dark' ? 'light' : 'dark'
+  document.documentElement.classList.add('theme-transitioning')
   document.documentElement.dataset.theme = theme.value
   localStorage.setItem('portfolio-theme', theme.value)
+  clearTimeout(themeTimer)
+  themeTimer = setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 650)
+  gsap.fromTo('.theme-toggle i',
+    { rotate: -100, scale: .75, opacity: .2 },
+    { rotate: 0, scale: 1, opacity: 1, duration: .48, ease: 'back.out(2)' }
+  )
 }
 const scrollProgress = ref(0)
 const updateScroll = () => {
@@ -39,6 +55,23 @@ const items = [
   { label: 'Projects', to: '/projects' }, { label: 'Services', to: '/services' }
 ]
 const closeMenu = () => { open.value = false }
-onMounted(() => window.addEventListener('scroll', updateScroll, { passive: true }))
-onUnmounted(() => window.removeEventListener('scroll', updateScroll))
+onMounted(() => {
+  window.addEventListener('scroll', updateScroll, { passive: true })
+  systemThemeQuery.addEventListener?.('change', followSystemTheme)
+  gsap.from('.topbar', { y: -24, opacity: 0, duration: .72, ease: 'power3.out' })
+  gsap.from('nav>a, .theme-toggle, .nav-resume', {
+    y: -8,
+    opacity: 0,
+    duration: .48,
+    stagger: .055,
+    delay: .18,
+    ease: 'power2.out',
+    clearProps: 'transform,opacity'
+  })
+})
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateScroll)
+  systemThemeQuery.removeEventListener?.('change', followSystemTheme)
+  clearTimeout(themeTimer)
+})
 </script>
