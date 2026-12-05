@@ -13,6 +13,13 @@ npm run dev
 ```
 Open the local URL printed by Vite (normally http://localhost:5173).
 
+## Vue DevTools
+Vue DevTools is enabled by default during development. Disable it for one run with:
+```bash
+VITE_ENABLE_VUE_DEVTOOLS=false npm run dev
+```
+Or set `VITE_ENABLE_VUE_DEVTOOLS=false` in a local `.env` file. Production builds do not load the DevTools plugin.
+
 ## Production build
 ```bash
 npm run build
