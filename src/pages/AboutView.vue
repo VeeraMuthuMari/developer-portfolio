@@ -7,11 +7,39 @@
     </div>
   </section>
   <section class="section container about-layout" ref="aboutRef">
-    <div class="about-visual" data-reveal>
-      <span class="about-visual-label">PROFILE / 2026</span>
-      <div class="about-monogram">VS<span>.</span></div>
-      <div class="about-caption"><span>BASED IN</span><strong>Coimbatore, Tamil Nadu</strong></div>
-    </div>
+    <button
+      class="about-visual"
+      :class="{ 'is-flipped': isProfileFlipped }"
+      type="button"
+      :aria-pressed="isProfileFlipped"
+      :aria-label="isProfileFlipped ? 'Show profile initials' : 'Show technical profile details'"
+      data-reveal
+      @click="isProfileFlipped = !isProfileFlipped"
+    >
+      <svg class="about-border-track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <rect x=".7" y=".7" width="98.6" height="98.6" rx=".7" pathLength="1000" />
+      </svg>
+      <span class="about-flipper">
+        <span class="about-face about-front">
+          <span class="about-visual-label">PROFILE / 2026</span>
+          <span class="about-experience-badge"><b>3+</b><small>YEARS<br>EXPERIENCE</small></span>
+          <span class="about-monogram">VS<span>.</span></span>
+          <span class="about-profile-role">.NET FULL STACK DEVELOPER</span>
+          <span class="about-caption"><span>BASED IN</span><strong>Coimbatore, Tamil Nadu</strong></span>
+          <span class="about-flip-hint"><i class="mdi mdi-rotate-3d-variant"></i> Tap to explore</span>
+        </span>
+        <span class="about-face about-back">
+          <span class="about-visual-label">SPECIALIZATION / 2026</span>
+          <span class="about-back-title">Building<br><em>reliable systems.</em></span>
+          <span class="about-tech-list">
+            <span><b>01</b> .NET &amp; C#</span>
+            <span><b>02</b> Vue.js</span>
+            <span><b>03</b> PostgreSQL</span>
+          </span>
+          <span class="about-flip-hint"><i class="mdi mdi-rotate-3d-variant"></i> Tap to return</span>
+        </span>
+      </span>
+    </button>
     <div class="about-copy" data-reveal>
       <span class="eyebrow">MY INTRODUCTION</span>
       <h2>Hello, I'm<br><em>Veeramuthumari.</em></h2>
@@ -30,5 +58,6 @@
 import { ref } from 'vue'
 import { useReveal } from '../composables/useReveal'
 const aboutRef = ref(null)
+const isProfileFlipped = ref(false)
 useReveal(aboutRef)
 </script>

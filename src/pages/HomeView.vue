@@ -3,7 +3,7 @@
     <div class="hero-grid container" ref="heroRef">
       <div class="hero-copy" data-hero-copy>
         <p class="hero-eyebrow"><span>01</span> HELLO, I'M</p>
-        <h1><span class="hero-name">VEERAMUTHUMARI</span><span class="hero-name hero-name-accent">S.</span></h1>
+        <h1><span class="hero-name">VEERAMUTHUMARI <span class="hero-name-accent">S.</span></span></h1>
         <p class="hero-role">.NET FULL STACK <span>DEVELOPER</span></p>
         <p class="hero-description">Building scalable applications and meaningful digital experiences through engineering and creativity.</p>
         <div class="hero-actions">
@@ -16,6 +16,9 @@
         <div class="hero-grid-lines"></div>
         <div class="hero-monogram">VS</div>
         <div class="hero-code-card">
+          <svg class="about-border-track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <rect x=".7" y=".7" width="98.6" height="98.6" rx=".7" pathLength="1000" />
+          </svg>
           <div class="code-card-top"><span>portfolio.core</span><i class="mdi mdi-code-tags"></i></div>
           <div class="code-row"><b>01</b><code><em>public sealed class</em> Developer</code></div>
           <div class="code-row"><b>02</b><code>{</code></div>
