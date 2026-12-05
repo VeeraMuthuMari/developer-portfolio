@@ -11,7 +11,7 @@ A frontend-only personal portfolio built with Vue 3, Vite, Vue Router and CSS.
 npm install
 npm run dev
 ```
-Open the local URL printed by Vite (normally http://localhost:5173).
+Open the Production URL printed by Vite (normally developer-portfolio.veeramuthumari2.workers.dev).
 
 ## Vue DevTools
 Vue DevTools is enabled by default during development. Disable it for one run with:
