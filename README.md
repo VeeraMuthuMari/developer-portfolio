@@ -13,6 +13,13 @@ npm run dev
 ```
 Open the local URL printed by Vite (normally http://localhost:5173).
 
+## Vue DevTools
+Vue DevTools is enabled by default during development. Disable it for one run with:
+```bash
+VITE_ENABLE_VUE_DEVTOOLS=false npm run dev
+```
+Or set `VITE_ENABLE_VUE_DEVTOOLS=false` in a local `.env` file. Production builds do not load the DevTools plugin.
+
 ## Production build
 ```bash
 npm run build
@@ -32,7 +39,7 @@ npm run preview
 1. Update `src/data/profile.js` with your real email and social profile URLs.
 2. Update project descriptions and technology lists in `src/data/projects.js` to include only details you can publicly share.
 3. Update career details in `src/data/experience.js`.
-4. Add your résumé at `public/resume/veeramuthumari-resume.pdf`.
+4. Add your résumé at `public/resume/Veeramuthumari_S_Resume.pdf`.
 5. Add your own profile photo if desired; the current hero uses a stylized placeholder.
 6. Configure hosting to rewrite unknown paths to `index.html` so Vue Router history URLs work.
 
