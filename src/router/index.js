@@ -10,7 +10,10 @@ import ContactView from '../pages/ContactView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior: () => ({ top: 0, behavior: 'smooth' }),
+  scrollBehavior: (to) => {
+    if (to.hash) return { el: to.hash, top: 24, behavior: 'smooth' }
+    return { top: 0, behavior: 'smooth' }
+  },
   routes: [{
     path: '/',
     component: MainLayout,
@@ -19,6 +22,7 @@ const router = createRouter({
       { path: 'about', name: 'about', component: AboutView },
       { path: 'skills', name: 'skills', component: SkillsView },
       { path: 'experience', name: 'experience', component: ExperienceView },
+      { path: 'education', redirect: '/experience#education' },
       { path: 'projects', name: 'projects', component: ProjectsView },
       { path: 'services', name: 'services', component: ServicesView },
       { path: 'contact', name: 'contact', component: ContactView }

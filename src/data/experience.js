@@ -1,9 +1,37 @@
 export const experience = [
   {
-    period: 'Present',
+    period: 'May 2026 - Present',
     role: 'Software Developer',
     company: 'Descpro Technology Pvt Ltd',
-    description: 'Working on business application development, API integrations, database-driven features and frontend workflows.',
-    points: ['Developing REST APIs using ASP.NET Core and C#', 'Working with PostgreSQL and Dapper for data access', 'Building and maintaining Vue.js application features']
+    description: 'Building backend REST APIs and Vue.js interfaces for the CRYSTAL vendor portal, covering order, vendor, dispatch and provisioning workflows.',
+    points: ['Developing C#, .NET Core and Web API services', 'Using Dapper and PostgreSQL for fast data access', 'Managing FluentMigrator migrations and deploying on Linux']
+  },
+  {
+    period: 'Jul 2023 - Apr 2026',
+    role: 'Junior Software Developer',
+    company: 'Ideatec Softwares (India) Pvt Ltd',
+    description: 'Developed and maintained enterprise applications for inventory, real-time monitoring and dyeing ERP operations.',
+    points: ['Built solutions with ASP.NET, VB.NET, C# and SQL Server', 'Created Crystal Reports and DevExpress dashboards', 'Worked with ORGATEX integrations and IIS deployments']
+  },
+  {
+    period: 'May 2023 - Jun 2023',
+    role: 'Software Developer Intern',
+    company: 'Ideatec Softwares (India) Pvt Ltd',
+    description: 'Started professional software development work through an internship with the enterprise application team.',
+    points: ['Supported application development activities', 'Collaborated on software and database tasks', 'Learned established enterprise development practices']
+  },
+  {
+    period: 'May 2023 - Jun 2023',
+    role: 'Software Tester Intern',
+    company: 'Ideatec Softwares (India) Pvt Ltd',
+    description: 'Performed manual testing activities for application features and reported defects.',
+    points: ['Executed manual test scenarios', 'Validated application behavior', 'Documented defects and testing feedback']
   }
+]
+
+export const education = [
+  { period: 'Jul 2025 - Jun 2027', degree: 'Master of Computer Applications (MCA)', school: 'Bharathiar University, Coimbatore', status: 'Expected' },
+  { period: 'Jun 2019 - May 2022', degree: 'Bachelor of Computer Science', school: 'Aditanar College of Arts and Science', status: '75%' },
+  { period: 'Jun 2018 - May 2019', degree: 'Higher Secondary', school: 'L.K. Higher Secondary School', status: '75%' },
+  { period: 'Jun 2016 - May 2017', degree: 'SSLC', school: 'L.K. Higher Secondary School', status: '91%' }
 ]

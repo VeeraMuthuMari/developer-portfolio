@@ -1,12 +1,13 @@
 export const profile = {
   name: 'Veeramuthumari S',
   shortName: 'Veera',
-  role: 'Software Developer',
-  headline: 'I build thoughtful digital products and reliable software.',
-  summary: 'I am a software developer focused on building practical business applications, clean APIs and intuitive user experiences. I enjoy turning complex requirements into maintainable solutions.',
-  email: 'your.email@example.com',
-  location: 'India',
-  github: 'https://github.com/',
-  linkedin: 'https://www.linkedin.com/',
-  resume: '/resume/veeramuthumari-resume.pdf'
+  role: '.NET Software Developer',
+  headline: 'I build scalable backend services and reliable business applications.',
+  summary: '.NET Developer with 3+ years of experience building enterprise web applications using C#, ASP.NET, .NET Core, SQL Server and PostgreSQL.',
+  email: 'veeramuthumari2@gmail.com',
+  location: 'Coimbatore, Tamil Nadu',
+  phone: '9360173037',
+  github: '',
+  linkedin: 'https://www.linkedin.com/in/veera-muthu-mari',
+  resume: '/resume/Veeramuthumari_S_Resume.pdf'
 }

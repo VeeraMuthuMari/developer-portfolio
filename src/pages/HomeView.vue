@@ -1,41 +1,69 @@
 <template>
   <section class="hero-section">
-    <div class="hero-grid container">
-      <div class="hero-copy">
-        <div class="availability"><span class="pulse"></span> SOFTWARE DEVELOPER <span class="availability-line"></span> INDIA</div>
-        <p class="hero-kicker">HELLO, I'M VEERAMUTHUMARI S</p>
-        <h1>Turning ideas into <span>reliable</span> digital experiences.</h1>
-        <p class="hero-description">I design and develop business applications, robust backend services and clean user interfaces. My focus is on building software that solves real problems.</p>
+    <div class="hero-grid container" ref="heroRef">
+      <div class="hero-copy" data-hero-copy>
+        <p class="hero-eyebrow"><span>01</span> HELLO, I'M</p>
+        <h1><span class="hero-name">VEERAMUTHUMARI</span><span class="hero-name hero-name-accent">S.</span></h1>
+        <p class="hero-role">.NET FULL STACK <span>DEVELOPER</span></p>
+        <p class="hero-description">Building scalable applications and meaningful digital experiences through engineering and creativity.</p>
         <div class="hero-actions">
-          <RouterLink to="/projects" class="btn btn-primary">Explore my work <i class="mdi mdi-arrow-right"></i></RouterLink>
-          <RouterLink to="/contact" class="btn btn-secondary">Get in touch <i class="mdi mdi-arrow-top-right"></i></RouterLink>
+          <RouterLink to="/projects" class="btn btn-primary magnetic">Explore my work <i class="mdi mdi-arrow-right"></i></RouterLink>
+          <a class="btn btn-secondary" :href="profile.resume" target="_blank" rel="noreferrer">Download resume <i class="mdi mdi-download"></i></a>
         </div>
-        <div class="hero-meta"><div><strong>01</strong><span>Backend & API</span></div><div><strong>02</strong><span>Frontend UI</span></div><div><strong>03</strong><span>Database design</span></div></div>
+        <div class="hero-stats"><div><strong>3+</strong><span>Years Experience</span></div><div><strong>.NET</strong><span>Core</span></div><div><strong>Vue</strong><span>JS</span></div><div><strong>SQL</strong><span>PostgreSQL</span></div></div>
       </div>
-      <div class="hero-art">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="profile-panel">
-          <div class="panel-top"><span class="window-dots"><b></b><b></b><b></b></span><span>developer.profile</span><i class="mdi mdi-dots-horizontal"></i></div>
-          <div class="avatar-placeholder"><i class="mdi mdi-account-circle-outline"></i><span class="avatar-status"></span></div>
-          <p class="panel-label">SOFTWARE DEVELOPER</p><h2>Build. Improve.<br><span>Deliver.</span></h2>
-          <div class="code-snippet"><span class="code-purple">const</span> developer = {<br>&nbsp; stack: <span class="code-green">' .NET + Vue '</span>,<br>&nbsp; mindset: <span class="code-green">'Problem solver'</span>,<br>&nbsp; focus: <span class="code-green">'Quality software'</span><br>}</div>
-          <div class="panel-bottom"><span><i class="mdi mdi-circle"></i> Available to connect</span><i class="mdi mdi-arrow-up-right"></i></div>
+      <div class="hero-visual" data-hero-visual>
+        <div class="hero-grid-lines"></div>
+        <div class="hero-monogram">VS</div>
+        <div class="hero-code-card">
+          <div class="code-card-top"><span>portfolio.core</span><i class="mdi mdi-code-tags"></i></div>
+          <div class="code-row"><b>01</b><code><em>public sealed class</em> Developer</code></div>
+          <div class="code-row"><b>02</b><code>{</code></div>
+          <div class="code-row"><b>03</b><code>&nbsp;&nbsp;<em>string</em> Stack =&gt; <span>".NET + Vue.js";</span></code></div>
+          <div class="code-row"><b>04</b><code>&nbsp;&nbsp;<em>string</em> Focus =&gt; <span>"Scale + Quality";</span></code></div>
+          <div class="code-row"><b>05</b><code>}</code></div>
         </div>
-        <div class="float-chip chip-top"><i class="mdi mdi-code-braces"></i> Clean code</div>
-        <div class="float-chip chip-bottom"><i class="mdi mdi-database-outline"></i> Data-driven</div>
+        <div class="hero-status"><span></span> Available for opportunities</div>
       </div>
     </div>
-    <div class="hero-bottom container"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / 07</span></div>
+    <div class="hero-scroll"><span>SCROLL</span><i></i></div>
   </section>
-  <section class="intro-strip"><div class="container intro-inner"><span class="eyebrow">WHAT I DO</span><p>Thoughtful engineering across <strong>backend systems</strong>, <strong>modern interfaces</strong> and <strong>data-driven applications.</strong></p><RouterLink to="/about" class="text-link">More about me <i class="mdi mdi-arrow-right"></i></RouterLink></div></section>
-  <section class="section container home-projects">
-    <SectionHeading eyebrow="SELECTED WORK" title="A few things I've" accent="worked on." description="A selection of business applications and product concepts that reflect my approach to software development." />
-    <div class="project-grid"><ProjectCard v-for="project in projects.slice(0, 3)" :key="project.number" :project="project" /></div>
-    <div class="center-action"><RouterLink to="/projects" class="btn btn-secondary">View all projects <i class="mdi mdi-arrow-right"></i></RouterLink></div>
+  <section class="intro-strip" ref="introRef">
+    <div class="container intro-inner" data-reveal><span class="intro-index">02</span><p>Enterprise engineering across <strong>.NET systems</strong>, <strong>Vue.js interfaces</strong> and <strong>data-driven applications</strong>.</p><RouterLink to="/about" class="text-link">About me <i class="mdi mdi-arrow-right"></i></RouterLink></div>
+  </section>
+  <section class="section container home-projects" ref="projectsRef">
+    <div data-reveal><SectionHeading eyebrow="SELECTED WORK" title="Featured" accent="projects." description="Enterprise applications built around real operational challenges." /></div>
+    <div class="project-grid"><ProjectCard v-for="(project, index) in projects.slice(0, 3)" :key="project.number" :project="project" :style="{ '--delay': `${index * 90}ms` }" /></div>
+    <div class="center-action" data-reveal><RouterLink to="/projects" class="btn btn-secondary">View all projects <i class="mdi mdi-arrow-right"></i></RouterLink></div>
   </section>
 </template>
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
+import gsap from 'gsap'
 import { projects } from '../data/projects'
+import { profile } from '../data/profile'
 import SectionHeading from '../components/SectionHeading.vue'
 import ProjectCard from '../components/ProjectCard.vue'
+import { useReveal } from '../composables/useReveal'
+
+const heroRef = ref(null)
+const introRef = ref(null)
+const projectsRef = ref(null)
+let context
+useReveal(introRef)
+useReveal(projectsRef)
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const root = heroRef.value
+  if (!root) return
+  context = gsap.context(() => {
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.hero-eyebrow', { y: 18, opacity: 0, duration: .55 })
+      .from('.hero-name', { y: 60, opacity: 0, duration: .85, stagger: .12 }, '-=.35')
+      .from('.hero-role', { y: 20, opacity: 0, duration: .55 }, '-=.45')
+      .from('.hero-description, .hero-actions, .hero-stats', { y: 24, opacity: 0, duration: .65, stagger: .09 }, '-=.35')
+      .from('[data-hero-visual]', { x: 45, opacity: 0, duration: 1 }, '-=.8')
+  }, root)
+})
+onUnmounted(() => context?.revert())
 </script>

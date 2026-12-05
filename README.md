@@ -32,7 +32,7 @@ npm run preview
 1. Update `src/data/profile.js` with your real email and social profile URLs.
 2. Update project descriptions and technology lists in `src/data/projects.js` to include only details you can publicly share.
 3. Update career details in `src/data/experience.js`.
-4. Add your résumé at `public/resume/veeramuthumari-resume.pdf`.
+4. Add your résumé at `public/resume/Veeramuthumari_S_Resume.pdf`.
 5. Add your own profile photo if desired; the current hero uses a stylized placeholder.
 6. Configure hosting to rewrite unknown paths to `index.html` so Vue Router history URLs work.
 

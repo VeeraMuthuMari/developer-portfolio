@@ -1,8 +1,17 @@
 <template>
   <article class="project-card">
     <div class="project-visual" :class="project.accent">
-      <span class="project-number">{{ project.number }}</span>
-      <i :class="`mdi ${project.icon}`"></i>
+      <span class="project-number">/{{ project.number }}</span>
+      <div class="project-preview" aria-hidden="true">
+        <div class="preview-bar"><b></b><b></b><b></b></div>
+        <div class="preview-layout">
+          <div class="preview-side"></div>
+          <div class="preview-main">
+            <span></span><span></span><span></span>
+            <div class="preview-chart"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
       <span class="visual-caption">{{ project.category }}</span>
     </div>
     <div class="project-body">
