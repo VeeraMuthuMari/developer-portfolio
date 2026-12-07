@@ -9,7 +9,7 @@
   <section class="section projects-section" ref="projectsRef">
     <div class="container">
       <article v-for="(project, index) in projects" :key="project.number" class="featured-project" :class="{ 'featured-primary': index === 0 }" data-project>
-        <div class="featured-copy" data-project-copy>
+        <div class="featured-copy">
           <span class="featured-index">/ {{ project.number }}</span>
           <p class="featured-company">{{ project.category }}</p>
           <h2>{{ project.name }}</h2>
@@ -19,6 +19,10 @@
             <ul><li v-for="point in project.highlights" :key="point">{{ point }}</li></ul>
           </div>
           <div class="featured-stack"><span v-for="tech in project.stack" :key="tech">{{ tech }}</span></div>
+          <div class="project-actions">
+            <RouterLink to="/contact" class="btn btn-primary">Discuss this project <i class="mdi mdi-arrow-right"></i></RouterLink>
+            <a :href="profile.github" target="_blank" rel="noreferrer" class="btn btn-secondary">GitHub <i class="mdi mdi-github"></i></a>
+          </div>
         </div>
         <div class="featured-visual" :class="project.accent" data-project-visual aria-hidden="true">
           <div class="project-scene" :class="`scene-${project.visual}`">
@@ -97,6 +101,7 @@ import { onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects } from '../data/projects'
+import { profile } from '../data/profile'
 gsap.registerPlugin(ScrollTrigger)
 const projectsRef = ref(null)
 let projectContext
@@ -108,47 +113,19 @@ onMounted(() => {
   projectContext = gsap.context(() => {
     root.querySelectorAll('[data-project]').forEach((project, index) => {
       const visual = project.querySelector('[data-project-visual]')
-      const preview = project.querySelector('.project-scene')
-      const copyItems = project.querySelectorAll('.featured-index, .featured-company, h2, .featured-description, .featured-responsibilities, .featured-stack')
 
-      gsap.fromTo(copyItems,
-        { y: 22, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: .62,
-          stagger: .075,
-          ease: 'power3.out',
-          immediateRender: false,
-          onComplete: () => gsap.set(copyItems, { clearProps: 'transform,opacity' }),
-          scrollTrigger: { trigger: project, start: 'top 80%', once: true }
-        }
-      )
       gsap.fromTo(visual,
-        { x: index % 2 === 0 ? 34 : -34, opacity: 0 },
+        { x: index % 2 === 0 ? 18 : -18, autoAlpha: 0 },
         {
           x: 0,
-          opacity: 1,
-          duration: .9,
-          ease: 'power3.out',
+          autoAlpha: 1,
+          duration: .4,
+          ease: 'power2.out',
           immediateRender: false,
-          scrollTrigger: { trigger: project, start: 'top 80%', once: true }
+          onComplete: () => gsap.set(visual, { clearProps: 'transform,opacity,visibility' }),
+          scrollTrigger: { trigger: project, start: 'top 92%', once: true }
         }
       )
-      if (preview) {
-        gsap.fromTo(preview,
-          { scale: .92, y: 18 },
-          {
-            scale: 1,
-            y: 0,
-            duration: .9,
-            ease: 'power3.out',
-            immediateRender: false,
-            onComplete: () => gsap.set(preview, { clearProps: 'transform' }),
-            scrollTrigger: { trigger: project, start: 'top 76%', once: true }
-          }
-        )
-      }
     })
   }, root)
 })

@@ -7,8 +7,8 @@
         <p class="hero-role">.NET FULL STACK <span>DEVELOPER</span></p>
         <p class="hero-description">Building scalable applications and meaningful digital experiences through engineering and creativity.</p>
         <div class="hero-actions">
-          <RouterLink to="/projects" class="btn btn-primary magnetic">Explore my work <i class="mdi mdi-arrow-right"></i></RouterLink>
-          <a class="btn btn-secondary" :href="profile.resume" target="_blank" rel="noreferrer">Download resume <i class="mdi mdi-download"></i></a>
+          <RouterLink to="/projects" class="btn btn-primary magnetic">View projects <i class="mdi mdi-arrow-right"></i></RouterLink>
+          <RouterLink to="/contact" class="btn btn-secondary">Contact me <i class="mdi mdi-arrow-top-right"></i></RouterLink>
         </div>
         <div class="hero-stats"><div><strong>3+</strong><span>Years Experience</span></div><div><strong>.NET</strong><span>Core</span></div><div><strong>Vue</strong><span>JS</span></div><div><strong>SQL</strong><span>PostgreSQL</span></div></div>
       </div>

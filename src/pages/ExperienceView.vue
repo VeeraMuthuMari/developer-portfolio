@@ -19,6 +19,7 @@
           <h3>{{ item.role }}</h3>
           <h4>{{ item.company }}</h4>
           <p>{{ item.description }}</p>
+          <div class="timeline-stack"><span v-for="tech in item.stack" :key="tech">{{ tech }}</span></div>
           <ul><li v-for="point in item.points" :key="point">{{ point }}</li></ul>
         </div>
       </article>

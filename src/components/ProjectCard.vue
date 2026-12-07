@@ -18,7 +18,7 @@
       <span class="visual-caption">{{ project.category }}</span>
     </div>
     <div class="project-body">
-      <div class="project-title"><h3>{{ project.name }}</h3><span class="project-arrow"><i class="mdi mdi-arrow-top-right"></i></span></div>
+      <div class="project-title"><h3>{{ project.name }}</h3><RouterLink to="/projects" class="project-arrow" aria-label="View project details"><i class="mdi mdi-arrow-top-right"></i></RouterLink></div>
       <p>{{ project.description }}</p>
       <div class="tag-list"><span v-for="tag in project.stack" :key="tag">{{ tag }}</span></div>
       <ul class="project-highlights"><li v-for="point in project.highlights" :key="point">{{ point }}</li></ul>
