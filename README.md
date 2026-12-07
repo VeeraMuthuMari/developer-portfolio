@@ -3,7 +3,8 @@
 A frontend-only personal portfolio built with Vue 3, Vite, Vue Router and CSS.
 
 ## Requirements
-- Node.js 18+ (recommended)
+- Node.js 18+ for development and builds
+- Node.js 22.12+ for Wrangler deployment
 - npm
 
 ## Run locally
@@ -25,6 +26,15 @@ Or set `VITE_ENABLE_VUE_DEVTOOLS=false` in a local `.env` file. Production build
 npm run build
 npm run preview
 ```
+
+## Cloudflare Workers deployment
+The project is configured to publish the Vite `dist` output as a static SPA.
+In Cloudflare Workers Builds, use:
+
+- Build command: `npm run build`
+- Deploy command: `npm run deploy`
+
+The deploy command requires Cloudflare authentication in the build environment.
 
 ## Pages
 - `/` Home
