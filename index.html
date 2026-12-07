@@ -3,10 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B0B0C" />
+    <meta name="theme-color" content="#10151d" />
     <meta name="description" content=".NET Full Stack Developer portfolio for Veeramuthumari S — enterprise applications, ASP.NET Core, Vue.js and PostgreSQL." />
     <meta property="og:title" content="Veeramuthumari S | .NET Full Stack Developer" />
     <meta property="og:description" content="Building scalable applications and meaningful digital experiences." />
+    <script>
+      const savedTheme = localStorage.getItem('portfolio-theme')
+      const preferredTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      const initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : preferredTheme
+      document.documentElement.dataset.theme = initialTheme
+      document.querySelector('meta[name="theme-color"]').content = initialTheme === 'light' ? '#f5f3ee' : '#10151d'
+    </script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0b0c'/><text x='32' y='43' text-anchor='middle' font-family='Arial' font-size='34' font-weight='700' fill='%23c6a46a'>V</text></svg>" />
     <title>Veeramuthumari S | .NET Full Stack Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">

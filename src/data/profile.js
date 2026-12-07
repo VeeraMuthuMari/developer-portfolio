@@ -7,7 +7,7 @@ export const profile = {
   email: 'veeramuthumari2@gmail.com',
   location: 'Coimbatore, Tamil Nadu',
   phone: '9360173037',
-  github: '',
+  github: 'https://github.com/VeeraMuthuMari',
   linkedin: 'https://www.linkedin.com/in/veera-muthu-mari',
   resume: '/resume/Veeramuthumari_S_Resume.pdf'
 }
